@@ -11,6 +11,14 @@ fi
 if [[ -d data/postgres ]] && ! "$PG_BIN/pg_ctl" -D data/postgres status >/dev/null 2>&1; then
   "$PG_BIN/pg_ctl" -D data/postgres -l data/postgres.log -o '-h 127.0.0.1 -p 55432' start
 fi
+if ! curl -fsS --max-time 2 http://127.0.0.1:31416/health >/dev/null 2>&1; then
+  if command -v whisper >/dev/null && command -v ffmpeg >/dev/null; then
+    mkdir -p data
+    nohup python3 scripts/edusphere-whisper.py >data/whisper.log 2>&1 &
+  else
+    print -u2 'Local dictation requires Whisper and FFmpeg. Install with brew install openai-whisper ffmpeg.'
+  fi
+fi
 if curl -fsS --max-time 4 "http://127.0.0.1:$PORT/api/health" >/dev/null 2>&1; then
   open "http://127.0.0.1:$PORT"
   exit 0

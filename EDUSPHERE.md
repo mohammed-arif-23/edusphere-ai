@@ -22,3 +22,20 @@ This classroom is based on OpenMAIC, licensed under the MIT license. It uses the
 Node 22.19+ and pnpm 10 are required by upstream. For a fresh copy, install with `corepack pnpm install --frozen-lockfile`. Provide a PostgreSQL connection in `.env.local` and model configuration in `openmaic.yml` (see `openmaic.example.yml`). `npm run build` prepares the production server, and `npm start -- --hostname 127.0.0.1 --port 3105` starts it. This checkout uses a private, loopback-only personal database and server.
 
 For another machine, migrate the database and data directory or provide a fresh database. Configure an API key or local model endpoint accessible from that machine. See upstream `README.md` for shared hosting and access-code configuration.
+
+## Local dictation
+
+On macOS install `brew install openai-whisper ffmpeg`. The launcher starts the local transcription service at `127.0.0.1:31416`; Whisper downloads the multilingual `base` model on first use. In your private `openmaic.yml`, add the following provider and slot to the existing sections:
+
+```yaml
+providers:
+  local-whisper:
+    preset: openai-whisper
+    baseUrl: http://127.0.0.1:31416/v1
+    apiKey: local-whisper
+    models: [whisper-1]
+slots:
+  asr: local-whisper:whisper-1
+```
+
+Restart EduSphere, permit microphone access, click the microphone to record, and click again to transcribe. Audio is processed locally and independent of course-generation API quotas.
