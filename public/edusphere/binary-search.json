@@ -1,0 +1,503 @@
+{
+  "dslVersion": "0.3.0",
+  "stage": {
+    "id": "binary-search-demo",
+    "name": "Binary Search \u00b7 Guided Demo",
+    "description": "A prepared introductory lesson with a visual explanation, midpoint practice and quiz.",
+    "createdAt": 1797560104705,
+    "updatedAt": 1797560104705,
+    "agentIds": [
+      "gen-demo-teacher",
+      "gen-demo-assistant",
+      "gen-demo-classmate"
+    ],
+    "generatedAgentConfigs": [
+      {
+        "id": "gen-demo-teacher",
+        "name": "Dr. Mira",
+        "role": "teacher",
+        "persona": "Explain binary search clearly and use sorted-list examples.",
+        "avatar": "/avatars/assist.png",
+        "color": "#6242DD",
+        "priority": 10
+      },
+      {
+        "id": "gen-demo-assistant",
+        "name": "Alex",
+        "role": "assistant",
+        "persona": "Offer concise explanations, step-by-step hints and encouraging feedback.",
+        "avatar": "/avatars/teacher-2.png",
+        "color": "#13998D",
+        "priority": 7
+      },
+      {
+        "id": "gen-demo-classmate",
+        "name": "Leo",
+        "role": "student",
+        "persona": "Offer counterexamples and ask relevant beginner questions.",
+        "avatar": "/avatars/curious.png",
+        "color": "#D97706",
+        "priority": 5
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "slide",
+      "title": "Binary search",
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "intro-canvas",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#F7F8FC",
+            "themeColors": [
+              "#6242DD",
+              "#17284A",
+              "#14B8A6"
+            ],
+            "fontColor": "#17284A",
+            "fontName": "Arial"
+          },
+          "background": {
+            "type": "solid",
+            "color": "#F7F8FC"
+          },
+          "elements": [
+            {
+              "id": "intro-tag",
+              "type": "text",
+              "left": 65,
+              "top": 40,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:17px;color:#6242DD;font-weight:bold;text-align:left;\">EDUSPHERE AI / COMPUTER SCIENCE</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#6242DD",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            },
+            {
+              "id": "intro-title",
+              "type": "text",
+              "left": 65,
+              "top": 95,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:46px;color:#17284A;font-weight:bold;text-align:left;\">Binary search</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#17284A",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            },
+            {
+              "id": "intro-sub",
+              "type": "text",
+              "left": 65,
+              "top": 195,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:26px;color:#17284A;font-weight:normal;text-align:left;\">A faster way to find a value in a sorted list.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#17284A",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            },
+            {
+              "id": "intro-example",
+              "type": "text",
+              "left": 65,
+              "top": 310,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:37px;color:#6242DD;font-weight:bold;text-align:left;\">2  \u00b7  5  \u00b7  8  \u00b7  12  \u00b7  16  \u00b7  23  \u00b7  38  \u00b7  56  \u00b7  72</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#6242DD",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            },
+            {
+              "id": "intro-note",
+              "type": "text",
+              "left": 65,
+              "top": 432,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:23px;color:#17284A;font-weight:normal;text-align:left;\">Goal: locate a target by repeatedly halving the search range.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#17284A",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            }
+          ]
+        }
+      },
+      "actions": [
+        {
+          "id": "intro-spot",
+          "type": "spotlight",
+          "elementId": "intro-example",
+          "dimOpacity": 0.25
+        },
+        {
+          "id": "intro-speech",
+          "type": "speech",
+          "text": "Binary search works on sorted data. Instead of checking every item, we compare the middle item to the target.",
+          "audioId": "/edusphere/audio/intro-speech.mp3"
+        }
+      ],
+      "order": 1,
+      "stageId": "binary-search-demo",
+      "createdAt": 1797560104705,
+      "updatedAt": 1797560104705
+    },
+    {
+      "id": "mid",
+      "type": "slide",
+      "title": "Compare the midpoint",
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "mid-canvas",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#F7F8FC",
+            "themeColors": [
+              "#6242DD",
+              "#17284A",
+              "#14B8A6"
+            ],
+            "fontColor": "#17284A",
+            "fontName": "Arial"
+          },
+          "background": {
+            "type": "solid",
+            "color": "#F7F8FC"
+          },
+          "elements": [
+            {
+              "id": "mid-tag",
+              "type": "text",
+              "left": 65,
+              "top": 40,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:17px;color:#6242DD;font-weight:bold;text-align:left;\">EDUSPHERE AI / COMPUTER SCIENCE</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#6242DD",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            },
+            {
+              "id": "mid-title",
+              "type": "text",
+              "left": 65,
+              "top": 95,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:46px;color:#17284A;font-weight:bold;text-align:left;\">Compare the midpoint</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#17284A",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            },
+            {
+              "id": "mid-sub",
+              "type": "text",
+              "left": 65,
+              "top": 195,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:26px;color:#17284A;font-weight:normal;text-align:left;\">Find 23. Start with indexes 0 to 8. The midpoint is index 4.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#17284A",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            },
+            {
+              "id": "mid-example",
+              "type": "text",
+              "left": 65,
+              "top": 310,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:37px;color:#6242DD;font-weight:bold;text-align:left;\">Target 23  >  Midpoint 16</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#6242DD",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            },
+            {
+              "id": "mid-note",
+              "type": "text",
+              "left": 65,
+              "top": 432,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:23px;color:#17284A;font-weight:normal;text-align:left;\">Because the list is sorted, all values at or before index 4 are too small.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#17284A",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            }
+          ]
+        }
+      },
+      "actions": [
+        {
+          "id": "mid-spot",
+          "type": "spotlight",
+          "elementId": "mid-example",
+          "dimOpacity": 0.25
+        },
+        {
+          "id": "mid-speech",
+          "type": "speech",
+          "text": "Since 23 is greater than 16, keep the right half only. Then repeat until the target is found or the range is empty.",
+          "audioId": "/edusphere/audio/mid-speech.mp3"
+        }
+      ],
+      "order": 2,
+      "stageId": "binary-search-demo",
+      "createdAt": 1797560104705,
+      "updatedAt": 1797560104705
+    },
+    {
+      "id": "practice",
+      "type": "interactive",
+      "title": "Practice: find the target",
+      "content": {
+        "type": "interactive",
+        "url": "",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>\n*{box-sizing:border-box}body{margin:0;background:#f4f6fc;color:#17284a;font:clamp(13px,2.2vw,20px) system-ui;display:grid;min-height:100vh;place-items:center}.panel{width:min(94%,860px);background:white;border-radius:22px;padding:4vw;box-shadow:0 18px 50px #203a7518}h1{font-size:1.6em;margin:0 0 10px}p{line-height:1.4}.numbers{display:flex;gap:7px;margin:24px 0}.number{flex:1;padding:12px 0;background:#e6eaf6;border-radius:10px;text-align:center;font-weight:bold}.outside{opacity:.3}.mid{border:3px solid #7c3aed;background:#ede9fe}.choices{display:flex;gap:10px;flex-wrap:wrap}button{border:0;border-radius:10px;padding:12px 16px;background:#6342df;color:white;font:inherit;cursor:pointer}button:disabled{opacity:.4;cursor:default}.reset{background:#e8eaf5;color:#24335b}#feedback{min-height:3em;color:#314778;font-weight:600}</style></head><body><main class=\"panel\"><h1>Find 23 using binary search</h1><p id=\"range\"></p><div class=\"numbers\" id=\"numbers\"></div><p id=\"prompt\"></p><div class=\"choices\"><button id=\"left\">Keep left</button><button id=\"found\">Found it</button><button id=\"right\">Keep right</button><button class=\"reset\" id=\"reset\">Reset</button></div><p id=\"feedback\" aria-live=\"polite\"></p></main><script>\nconst values=[2,5,8,12,16,23,38,56,72],target=23;let lo=0,hi=values.length-1,steps=0,done=false;const el=id=>document.getElementById(id);function midpoint(){return Math.floor((lo+hi)/2)}function render(){const m=midpoint();el('range').textContent=`Target: ${target}  |  Search range: ${lo}\u2013${hi}  |  Comparisons: ${steps}`;el('numbers').replaceChildren(...values.map((value,index)=>{const node=document.createElement('div');node.className='number'+(index<lo||index>hi?' outside':'')+(index===m?' mid':'');node.textContent=value;return node}));el('prompt').textContent=done?'You found the target!':`Midpoint value = ${values[m]}. Which part can remain?`;['left','found','right'].forEach(id=>el(id).disabled=done)}function choose(direction){if(done)return;const m=midpoint(),v=values[m],expected=target===v?'found':target<v?'left':'right';if(direction!==expected){el('feedback').textContent=`Try again. Compare ${target} with ${v}; the list is sorted.`;return}steps++;if(direction==='found'){done=true;el('feedback').textContent=`Correct! Found ${target} at index ${m} in ${steps} comparisons.`}else{if(direction==='left')hi=m-1;else lo=m+1;el('feedback').textContent='Correct! Discard the other half and recompute the midpoint.'}render()}['left','found','right'].forEach(id=>el(id).onclick=()=>choose(id));el('reset').onclick=()=>{lo=0;hi=values.length-1;steps=0;done=false;el('feedback').textContent='';render()};render();</script></body></html>\n"
+      },
+      "actions": [],
+      "order": 3,
+      "stageId": "binary-search-demo",
+      "createdAt": 1797560104705,
+      "updatedAt": 1797560104705
+    },
+    {
+      "id": "unsorted",
+      "type": "slide",
+      "title": "Why sorting matters",
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "unsorted-canvas",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#F7F8FC",
+            "themeColors": [
+              "#6242DD",
+              "#17284A",
+              "#14B8A6"
+            ],
+            "fontColor": "#17284A",
+            "fontName": "Arial"
+          },
+          "background": {
+            "type": "solid",
+            "color": "#F7F8FC"
+          },
+          "elements": [
+            {
+              "id": "unsorted-tag",
+              "type": "text",
+              "left": 65,
+              "top": 40,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:17px;color:#6242DD;font-weight:bold;text-align:left;\">EDUSPHERE AI / COMPUTER SCIENCE</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#6242DD",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            },
+            {
+              "id": "unsorted-title",
+              "type": "text",
+              "left": 65,
+              "top": 95,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:46px;color:#17284A;font-weight:bold;text-align:left;\">Why sorting matters</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#17284A",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            },
+            {
+              "id": "unsorted-sub",
+              "type": "text",
+              "left": 65,
+              "top": 195,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:26px;color:#17284A;font-weight:normal;text-align:left;\">Imagine the same search on an unsorted list.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#17284A",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            },
+            {
+              "id": "unsorted-example",
+              "type": "text",
+              "left": 65,
+              "top": 310,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:37px;color:#6242DD;font-weight:bold;text-align:left;\">2  \u00b7  23  \u00b7  8  \u00b7  12  \u00b7  16  \u00b7  5  \u00b7  38</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#6242DD",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            },
+            {
+              "id": "unsorted-note",
+              "type": "text",
+              "left": 65,
+              "top": 432,
+              "width": 870,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p style=\"font-size:23px;color:#17284A;font-weight:normal;text-align:left;\">If we discard the left side, we lose 23. Ask your classroom why.</p>",
+              "defaultFontName": "Arial",
+              "defaultColor": "#17284A",
+              "lineHeight": 1.4,
+              "vAlign": "top"
+            }
+          ]
+        }
+      },
+      "actions": [
+        {
+          "id": "unsorted-spot",
+          "type": "spotlight",
+          "elementId": "unsorted-example",
+          "dimOpacity": 0.25
+        },
+        {
+          "id": "unsorted-speech",
+          "type": "speech",
+          "text": "An unsorted list can hide a larger value on the left. Ordering is what makes each elimination valid.",
+          "audioId": "/edusphere/audio/unsorted-speech.mp3"
+        }
+      ],
+      "order": 4,
+      "stageId": "binary-search-demo",
+      "createdAt": 1797560104705,
+      "updatedAt": 1797560104705
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Check your understanding",
+      "content": {
+        "type": "quiz",
+        "questions": [
+          {
+            "id": "q1",
+            "type": "single",
+            "question": "What must be true before binary search?",
+            "options": [
+              {
+                "label": "The list is sorted",
+                "value": "A"
+              },
+              {
+                "label": "The list has an even length",
+                "value": "B"
+              },
+              {
+                "label": "The target is first",
+                "value": "C"
+              }
+            ],
+            "answer": [
+              "A"
+            ],
+            "hasAnswer": true,
+            "analysis": "Ordering lets the algorithm safely discard half the range.",
+            "points": 10
+          },
+          {
+            "id": "q2",
+            "type": "single",
+            "question": "The midpoint is 16 and the target is 23. Which half should remain?",
+            "options": [
+              {
+                "label": "Left",
+                "value": "A"
+              },
+              {
+                "label": "Right",
+                "value": "B"
+              },
+              {
+                "label": "Both",
+                "value": "C"
+              }
+            ],
+            "answer": [
+              "B"
+            ],
+            "hasAnswer": true,
+            "analysis": "All values on the left are less than or equal to 16.",
+            "points": 10
+          },
+          {
+            "id": "q3",
+            "type": "multiple",
+            "question": "Which statements describe binary search?",
+            "options": [
+              {
+                "label": "It halves the range after a comparison",
+                "value": "A"
+              },
+              {
+                "label": "It works on any unsorted list",
+                "value": "B"
+              },
+              {
+                "label": "It stops when found or when the range is empty",
+                "value": "C"
+              }
+            ],
+            "answer": [
+              "A",
+              "C"
+            ],
+            "hasAnswer": true,
+            "analysis": "Binary search relies on sorting and repeatedly shrinks the range.",
+            "points": 10
+          }
+        ]
+      },
+      "actions": [],
+      "order": 5,
+      "stageId": "binary-search-demo",
+      "createdAt": 1797560104705,
+      "updatedAt": 1797560104705
+    }
+  ]
+}
